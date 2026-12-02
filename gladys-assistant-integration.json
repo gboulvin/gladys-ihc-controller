@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "IHC Controller",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "IHC controller (Schneider Electric): lights, dimmers, inputs, relays, sensors",
+    "fr": "Intégration IHC Controller pour Gladys Assistant.",
+    "de": "IHC Controller-Integration für Gladys Assistant.",
+    "es": "Integración de IHC Controller para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-ihc-controller:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ihc-controller/main/cover.png",
+  "categories": ["lighting", "protocols"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
