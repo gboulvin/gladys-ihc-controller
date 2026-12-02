@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3d2e"/>
+  <rect y="400" width="800" height="134" fill="#0f5a43"/>
+  <g stroke="#7be0b0" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M400 190 L400 120"/><path d="M400 190 L250 130"/><path d="M400 190 L550 130"/>
+    <circle cx="400" cy="100" r="22" fill="#ffd54a" stroke="#ffd54a"/>
+    <circle cx="240" cy="124" r="22" fill="#7be0b0"/>
+    <circle cx="560" cy="124" r="22" fill="#7be0b0"/>
+  </g>
+  <rect x="270" y="190" width="260" height="110" rx="14" fill="#f4f7f5"/>
+  <circle cx="320" cy="245" r="14" fill="#2ecc71"/>
+  <circle cx="365" cy="245" r="14" fill="#ffd54a"/>
+  <rect x="410" y="232" width="90" height="26" rx="6" fill="#0b3d2e"/>
+  <text x="400" y="372" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" fill="#ffffff" text-anchor="middle">IHC Controller</text>
+  <text x="400" y="450" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#c9f5de" text-anchor="middle">Lights · Dimmers · Relays · Sensors</text>
+  <text x="400" y="495" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#7be0b0" text-anchor="middle">Gladys Assistant · local</text>
+</svg>

@@ -4,146 +4,294 @@
   "name": "IHC Controller",
   "description": {
     "en": "IHC controller (Schneider Electric): lights, dimmers, inputs, relays, sensors",
-    "fr": "Intégration IHC Controller pour Gladys Assistant.",
-    "de": "IHC Controller-Integration für Gladys Assistant.",
-    "es": "Integración de IHC Controller para Gladys Assistant."
+    "fr": "Pilotez votre contrôleur IHC : lumières, variateurs, entrées, relais et capteurs",
+    "de": "IHC-Controller steuern: Lichter, Dimmer, Eingänge, Relais und Sensoren",
+    "es": "Controle su IHC: luces, reguladores, entradas, relés y sensores"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-ihc-controller:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-ihc-controller/main/cover.png",
   "categories": ["lighting", "protocols"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the address and credentials of your IHC controller (same local network), then list the resources to expose, as type:id:name separated by semicolons. Types: light, dimmer, relay, input, temperature, humidity. The resource ids are shown in the IHC Visual project.",
+        "fr": "Saisissez l'adresse et les identifiants de votre contrôleur IHC (même réseau local), puis listez les ressources à exposer sous la forme type:id:nom séparées par des points-virgules. Types : light, dimmer, relay, input, temperature, humidity. Les identifiants sont visibles dans le projet IHC Visual.",
+        "de": "Geben Sie Adresse und Zugangsdaten Ihres IHC-Controllers ein (gleiches lokales Netz) und listen Sie die Ressourcen als Typ:ID:Name, durch Semikolon getrennt. Typen: light, dimmer, relay, input, temperature, humidity. Die IDs stehen im IHC-Visual-Projekt.",
+        "es": "Introduzca la dirección y las credenciales de su controlador IHC (misma red local) y liste los recursos como tipo:id:nombre separados por punto y coma. Tipos: light, dimmer, relay, input, temperature, humidity. Los id figuran en el proyecto IHC Visual."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/ihc/",
+          "label": {
+            "en": "Home Assistant IHC documentation",
+            "fr": "Documentation IHC de Home Assistant",
+            "de": "IHC-Dokumentation von Home Assistant",
+            "es": "Documentación IHC de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Controller address",
+        "fr": "Adresse du contrôleur",
+        "de": "Adresse des Controllers",
+        "es": "Dirección del controlador"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or host name of the IHC controller.",
+        "fr": "Adresse IP ou nom d'hôte du contrôleur IHC.",
+        "de": "IP-Adresse oder Hostname des IHC-Controllers.",
+        "es": "Dirección IP o nombre de host del controlador IHC."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.20",
+        "fr": "ex. 192.168.1.20",
+        "de": "z. B. 192.168.1.20",
+        "es": "p. ej. 192.168.1.20"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Nom d'utilisateur",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. admin",
+        "fr": "ex. admin",
+        "de": "z. B. admin",
+        "es": "p. ej. admin"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "resources",
+      "type": "string",
+      "label": {
+        "en": "Resources",
+        "fr": "Ressources",
+        "de": "Ressourcen",
+        "es": "Recursos"
+      },
+      "description": {
+        "en": "type:id:name entries separated by semicolons.",
+        "fr": "Entrées type:id:nom séparées par des points-virgules.",
+        "de": "Einträge Typ:ID:Name, durch Semikolon getrennt.",
+        "es": "Entradas tipo:id:nombre separadas por punto y coma."
+      },
+      "placeholder": {
+        "en": "light:12345:Living room; input:23456:Hall button",
+        "fr": "light:12345:Salon; input:23456:Bouton entrée",
+        "de": "light:12345:Wohnzimmer; input:23456:Flurtaster",
+        "es": "light:12345:Salón; input:23456:Pulsador entrada"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the controller is read, in seconds (2 minimum).",
+        "fr": "Fréquence de lecture du contrôleur, en secondes (2 minimum).",
+        "de": "Wie oft der Controller gelesen wird, in Sekunden (mindestens 2).",
+        "es": "Frecuencia de lectura del controlador, en segundos (mínimo 2)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 10,
+      "min": 2,
       "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "input_changed",
+      "label": {
+        "en": "IHC input changed",
+        "fr": "Entrée IHC modifiée",
+        "de": "IHC-Eingang geändert",
+        "es": "Entrada IHC modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A wall switch or input changed state.",
+        "fr": "Un interrupteur ou une entrée a changé d'état.",
+        "de": "Ein Taster oder Eingang hat den Zustand gewechselt.",
+        "es": "Un pulsador o entrada cambió de estado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Input",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Input name",
+            "fr": "Nom de l'entrée",
+            "de": "Eingangsname",
+            "es": "Nombre de la entrada"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "controller_connection",
+      "label": {
+        "en": "IHC controller link changed",
+        "fr": "Liaison au contrôleur IHC modifiée",
+        "de": "Verbindung zum IHC-Controller geändert",
+        "es": "Conexión con el controlador IHC modificada"
+      },
+      "description": {
+        "en": "The controller became reachable or unreachable.",
+        "fr": "Le contrôleur est devenu joignable ou injoignable.",
+        "de": "Der Controller ist erreichbar oder nicht erreichbar geworden.",
+        "es": "El controlador pasó a estar accesible o inaccesible."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": {
+            "en": "Link state",
+            "fr": "État de la liaison",
+            "de": "Verbindungsstatus",
+            "es": "Estado de la conexión"
+          },
+          "options": [
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connecté",
+                "de": "Verbunden",
+                "es": "Conectado"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Disconnected",
+                "fr": "Déconnecté",
+                "de": "Getrennt",
+                "es": "Desconectado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Link state",
+            "fr": "État de la liaison",
+            "de": "Verbindungsstatus",
+            "es": "Estado de la conexión"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_output",
+      "label": {
+        "en": "Control an IHC output",
+        "fr": "Commander une sortie IHC",
+        "de": "IHC-Ausgang steuern",
+        "es": "Controlar una salida IHC"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Turn a light, dimmer or relay on, off, or toggle it.",
+        "fr": "Allume, éteint ou inverse une lumière, un variateur ou un relais.",
+        "de": "Schaltet Licht, Dimmer oder Relais ein, aus oder um.",
+        "es": "Enciende, apaga o alterna una luz, regulador o relé."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +299,115 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "toggle",
+              "label": {
+                "en": "Toggle",
+                "fr": "Inverser",
+                "de": "Umschalten",
+                "es": "Alternar"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "state",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Output is on",
+            "fr": "Sortie allumée",
+            "de": "Ausgang ist an",
+            "es": "Salida encendida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the IHC controller",
+        "fr": "Rafraîchir le contrôleur IHC",
+        "de": "IHC-Controller aktualisieren",
+        "es": "Actualizar el controlador IHC"
+      },
+      "description": {
+        "en": "Read every listed resource now.",
+        "fr": "Lit toutes les ressources listées maintenant.",
+        "de": "Liest jetzt alle gelisteten Ressourcen.",
+        "es": "Lee ahora todos los recursos listados."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Values updated",
+            "fr": "Valeurs mises à jour",
+            "de": "Aktualisierte Werte",
+            "es": "Valores actualizados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "ihc_status",
+      "label": {
+        "en": "IHC controller",
+        "fr": "Contrôleur IHC",
+        "de": "IHC-Controller",
+        "es": "Controlador IHC"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Controller link, live values of the first resources and a refresh button.",
+        "fr": "Liaison au contrôleur, valeurs en direct des premières ressources et bouton de rafraîchissement.",
+        "de": "Verbindung, Livewerte der ersten Ressourcen und Aktualisieren-Taste.",
+        "es": "Conexión, valores en vivo de los primeros recursos y botón de actualizar."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }

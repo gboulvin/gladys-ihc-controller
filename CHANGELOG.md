@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the IHC Controller integration, created from the Gladys JavaScript template.
+- First version of the IHC Controller integration: lights, dimmers, relays, inputs, temperature and humidity sensors of an IHC controller, read and controlled locally over its SOAP web services.
+- Scene triggers `input_changed` and `controller_connection`, scene actions `set_output` and `refresh`, and the `ihc_status` dashboard widget.
+- Documentation and manifest texts in English, French, German and Spanish.
+
+### Removed
+
+- The template's demonstration devices, weather example, scene entries and widget.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
 
 [Unreleased]: https://github.com/gboulvin/gladys-ihc-controller/commits/main
